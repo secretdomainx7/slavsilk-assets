@@ -1,0 +1,49 @@
+name: build-assets
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'package.json'
+      - 'scripts/**'
+      - '.github/workflows/build.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-assets
+  cancel-in-progress: false
+
+jobs:
+  build:
+    # 避免機器人自己的 release commit 再次觸發
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install deps
+        run: |
+          if [ -f package-lock.json ]; then npm ci; else npm install --no-audit --no-fund; fi
+
+      - name: Build dist
+        run: npm run build
+
+      - name: Publish (commit dist, bump version, tag)
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          VER=$(node scripts/bump-version.mjs)
+          git add -A
+          git commit -m "release ${VER} [skip ci]"
+          git tag "${VER}"
+          git push origin HEAD:main
+          git push origin "${VER}"
+          echo "Published tag ${VER}"
