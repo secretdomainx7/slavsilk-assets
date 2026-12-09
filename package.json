@@ -1,0 +1,12 @@
+{
+  "name": "slavsilk-assets",
+  "version": "1.0.0",
+  "private": true,
+  "description": "slavsilk theme front-end CSS/JS: minified to dist/ and served via jsDelivr",
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}
