@@ -1,6 +1,6 @@
 {
   "name": "slavsilk-assets",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "slavsilk theme front-end CSS/JS: minified to dist/ and served via jsDelivr",
   "scripts": {
