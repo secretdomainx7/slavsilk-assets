@@ -2103,8 +2103,9 @@ input[type="checkbox"] {
     width: 20px;
     height: 20px;
     line-height: 20px; }
-    .widget-posts-thumbnail .thumbnail-link .icon-play .genericon {
-      font-size: 0.95em; }
+    .widget-posts-thumbnail .thumbnail-link .icon-play .material-icons {
+      font-size: 16px;
+      line-height: 20px; }
 .widget-posts-thumbnail .entry-meta {
   font-size: 13px;
   margin-top: 5px; }
