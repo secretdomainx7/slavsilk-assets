@@ -3,8 +3,8 @@ Theme Name: SlavSilk SlavicVelvet
 Theme URI: https://slavsilk.com
 Author: WPEnjoy
 Author URI: https://javhoot.com
-Description: responsive and mobile-friendly WordPress video theme
-Version: 1.2
+Description: VideoShare is a responsive and mobile-friendly WordPress video theme
+Version: 1.0.9
 License: GNU General Public License v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Tested up to: 6.2
@@ -1245,7 +1245,6 @@ padding: 20px 0 0 0;
   .breadcrumbs .taxonomy-description {
     color: #999;
     display: inline-block;
-    margin-left: 15px;
     font-size: 0.95em;
     position: relative;
     top: -1px; }
@@ -3256,7 +3255,7 @@ div:has(> .exo-native-widget) {margin-top:-19px;}
 
 .id8pfrbb {
     width: 300px;
- /*   height: 250px; */
+    height: 250px;
     background-color:#111;
     padding: 0;
     margin: 0;
